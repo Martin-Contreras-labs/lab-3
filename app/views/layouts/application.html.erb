@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Y</title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "styles", "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+    <a class="navbar-brand" href="/">Y</a>
+     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+       <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+         <li class="nav-item">
+         <%= link_to "Home", root_path, class: "nav-link" %>
+         </li>
+        <li class="nav-item">
+         <%= link_to "About", about_path, class: "nav-link" %>
+          </li>
+        <li class="nav-item">
+         <%= link_to "Contact", contact_path, class: "nav-link" %>
+         </li>
+      </ul>
+   </div>
+  </div>
+  </nav>
+
+  <div class="container mt-4 flex-grow-1">
+    <% if flash[:notice] %>
+      <div class="alert alert-success"><%= flash[:notice] %></div>
+    <% end %>
+    <%= yield %>
+  </div>
+  <footer class="bg-dark text-white text-center py-3 mt-auto">
+    <p>&copy; 2025 Y - All rights reserved.</p>
+    <p>Social: <a href="#" class="text-white">Facebook</a> | <a href="#" class="text-white">Instagram</a> | <a href="#" class="text-white">Twitter</a></p>
+  </footer>
+</body>
+
+</html>
